@@ -1,0 +1,27 @@
+FROM ghost:5.87-alpine
+
+# 切換到 root 用戶進行配置
+USER root
+
+# 安裝 MySQL 客戶端
+RUN apk add --no-cache mysql-client
+
+# 複製配置文件
+COPY config.official.json /var/lib/ghost/config.production.json
+COPY ghost-official-runtime.sh /ghost-official-runtime.sh
+RUN chmod +x /ghost-official-runtime.sh
+
+# 確保目錄權限正確
+RUN chown -R node:node /var/lib/ghost
+
+# 切換回 node 用戶
+USER node
+
+# 健康檢查
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --retries=3 \
+  CMD wget --quiet --tries=1 --spider http://localhost:2368/ || exit 1
+
+EXPOSE 2368
+
+# 使用官方運行時腳本
+CMD ["/ghost-official-runtime.sh"]

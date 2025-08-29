@@ -1,0 +1,47 @@
+FROM ubuntu:24.04
+
+# 設置非互動模式
+ENV DEBIAN_FRONTEND=noninteractive
+ENV NODE_VERSION=22
+ENV GHOST_INSTALL=/var/www/ghost
+ENV GHOST_CONTENT=/var/www/ghost/content
+
+# 更新系統並安裝必要套件
+RUN apt-get update && apt-get install -y \
+    curl \
+    wget \
+    gnupg \
+    software-properties-common \
+    mysql-client \
+    unzip \
+    && rm -rf /var/lib/apt/lists/*
+
+# 安裝 Node.js 22 LTS (官方標準)
+RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
+    apt-get install -y nodejs
+
+# 創建 ghost 用戶 (非 root，符合官方建議)
+RUN useradd --system --user-group --home-dir $GHOST_INSTALL ghost && \
+    mkdir -p $GHOST_INSTALL && \
+    chown ghost:ghost $GHOST_INSTALL
+
+# 切換到 ghost 用戶
+USER ghost
+WORKDIR $GHOST_INSTALL
+
+# 設置環境變量
+ENV NODE_ENV=production
+ENV PORT=8080
+
+# 複製配置腳本
+COPY --chown=ghost:ghost ghost-container-install.sh /ghost-container-install.sh
+COPY --chown=ghost:ghost config.production.json /tmp/config.production.json
+
+# 健康檢查 - 給予充足時間進行安裝
+HEALTHCHECK --interval=60s --timeout=30s --start-period=300s --retries=5 \
+  CMD curl -f http://localhost:8080 || exit 1
+
+EXPOSE 8080
+
+# 使用直接安裝方式
+CMD ["/ghost-container-install.sh"]

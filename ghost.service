@@ -1,0 +1,22 @@
+[Unit]
+Description=Ghost Blog
+After=network.target mysql.service
+Requires=network.target
+
+[Service]
+Type=simple
+User=ghostuser
+Group=ghostuser
+WorkingDirectory=/var/www/ghost
+Environment=NODE_ENV=production
+Environment=PATH=/usr/bin:/usr/local/bin
+ExecStartPre=/bin/bash -c 'mysql -h35.223.234.34 -ughost_user -pGhostUser2024! ghost_blog -e "DELETE FROM migrations_lock;" || true'
+ExecStart=/usr/bin/node current/index.js
+Restart=always
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=ghost
+
+[Install]
+WantedBy=multi-user.target

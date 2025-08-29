@@ -1,0 +1,79 @@
+# Ghost 部署專案 .gitignore
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Ghost 相關
+content/
+ghost-*.log
+*.log
+
+# 配置檔案 (包含敏感信息)
+config.production.json
+config.development.json
+config.*.json
+!config.production.template.json
+
+# 環境變數檔案
+.env
+.env.local
+.env.production
+.env.development
+*.env
+
+# 數據庫
+*.sqlite
+*.db
+
+# Docker
+.dockerignore
+
+# 備份檔案
+*.tar.gz
+*.zip
+backup_*
+ghost_backup_*
+
+# 暫存檔案
+*.tmp
+*.temp
+.cache/
+.temp/
+
+# IDE 和編輯器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# 系統檔案
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# 私密金鑰和憑證
+*.pem
+*.key
+*.crt
+*.p12
+*_rsa
+*_rsa.pub
+google_compute_engine*
+
+# 測試覆蓋率
+coverage/
+*.lcov
+
+# 運行時檔案
+*.pid
+*.seed
+*.pid.lock

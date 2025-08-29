@@ -1,0 +1,39 @@
+{
+  "url": "https://ghost-blog-852240148558.us-central1.run.app",
+  "server": {
+    "port": 8080,
+    "host": "0.0.0.0"
+  },
+  "database": {
+    "client": "mysql2",
+    "connection": {
+      "host": "INSTANCE_IP",
+      "user": "ghost_user",
+      "password": "GhostProd2024!",
+      "database": "ghost_production",
+      "charset": "utf8mb4",
+      "timezone": "UTC"
+    },
+    "pool": {
+      "min": 0,
+      "max": 20,
+      "acquireTimeoutMillis": 30000,
+      "createTimeoutMillis": 30000,
+      "idleTimeoutMillis": 30000,
+      "reapIntervalMillis": 1000,
+      "createRetryIntervalMillis": 200
+    },
+    "debug": false
+  },
+  "mail": {
+    "transport": "Direct"
+  },
+  "logging": {
+    "transports": ["stdout"],
+    "level": "info"
+  },
+  "process": "local",
+  "paths": {
+    "contentPath": "/var/lib/ghost/content"
+  }
+}
